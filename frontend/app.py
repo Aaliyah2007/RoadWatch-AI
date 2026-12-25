@@ -3,6 +3,14 @@ from pathlib import Path
 import io
 
 import streamlit as st
+def rerun_app():
+    rerun_function = getattr(st, "rerun", None)
+
+    if rerun_function is None:
+        rerun_function = getattr(st, "experimental_rerun", None)
+
+    if rerun_function is not None:
+        rerun_function()
 import requests
 from PIL import Image
 
@@ -21,13 +29,11 @@ except Exception as e:
     YOLO_AVAILABLE = False
     YOLO_IMPORT_ERROR = str(e)
 
-
 # ============================================================
 # FASTAPI BACKEND
 # ============================================================
 
 API_URL = "http://127.0.0.1:8001"
-
 
 # ============================================================
 # PAGE CONFIGURATION
@@ -39,7 +45,6 @@ st.set_page_config(
     layout="wide"
 )
 
-
 # ============================================================
 # PROJECT PATHS / YOLO MODEL
 # ============================================================
@@ -47,7 +52,6 @@ st.set_page_config(
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 MODEL_PATH = PROJECT_ROOT / "ai" / "best.pt"
-
 
 @st.cache_resource
 def load_yolo_model(model_path):
@@ -60,9 +64,7 @@ def load_yolo_model(model_path):
     except Exception:
         return None
 
-
 model = load_yolo_model(MODEL_PATH)
-
 
 # ============================================================
 # AI DEBUG
@@ -99,7 +101,6 @@ if model:
 else:
     st.error("AI MODEL FAILED TO LOAD")
 
-
 # ============================================================
 # SESSION STATE
 # ============================================================
@@ -115,7 +116,6 @@ if "user_id" not in st.session_state:
 
 if "user_name" not in st.session_state:
     st.session_state["user_name"] = None
-
 
 # ============================================================
 # AI DETECTION
@@ -307,7 +307,6 @@ def show_ai_result(uploaded_file, report_id):
 
         st.code(str(e))
 
-
 # ============================================================
 # TITLE
 # ============================================================
@@ -317,7 +316,6 @@ st.title("🚧 RoadWatch AI")
 st.subheader(
     "AI-Powered Road Damage Reporting System"
 )
-
 
 # ============================================================
 # HOME / ROLE SELECTION
@@ -351,7 +349,7 @@ if st.session_state["role"] is None:
         ):
 
             st.session_state["role"] = "citizen"
-            st.rerun()()
+            rerun_app()
 
     with col2:
 
@@ -368,8 +366,7 @@ if st.session_state["role"] is None:
         ):
 
             st.session_state["role"] = "official"
-            st.rerun()()
-
+            rerun_app()
 
 # ============================================================
 # CITIZEN LOGIN / REGISTER
@@ -506,7 +503,7 @@ elif (
                         st.session_state["user_name"] = result["name"]
 
                         st.success("Login successful!")
-                        st.rerun()()
+                        rerun_app()
 
                     else:
 
@@ -524,7 +521,6 @@ elif (
                     )
 
                     st.code(str(e))
-
 
 # ============================================================
 # CITIZEN DASHBOARD
@@ -913,7 +909,7 @@ elif (
 
                                 if send_response.status_code in [200, 201]:
                                     st.success("Message sent successfully.")
-                                    st.rerun()()
+                                    rerun_app()
                                 else:
                                     st.error(
                                         f"Message could not be sent ({send_response.status_code})"
@@ -955,8 +951,7 @@ elif (
     ):
 
         st.session_state.clear()
-        st.rerun()()
-
+        rerun_app()
 
 # ============================================================
 # OFFICIAL LOGIN
@@ -1030,7 +1025,7 @@ elif (
                             "Official login successful!"
                         )
 
-                        st.rerun()()
+                        rerun_app()
 
                 elif response.status_code == 401:
 
@@ -1054,7 +1049,6 @@ elif (
                 )
 
                 st.code(str(e))
-
 
 # ============================================================
 # OFFICIAL DASHBOARD
@@ -1277,7 +1271,7 @@ elif (
                                     "updated successfully!"
                                 )
 
-                                st.rerun()()
+                                rerun_app()
 
                             else:
 
@@ -1420,7 +1414,7 @@ elif (
 
                                 if send_response.status_code in [200, 201]:
                                     st.success("Reply sent successfully.")
-                                    st.rerun()()
+                                    rerun_app()
                                 else:
                                     st.error(
                                         f"Reply could not be sent ({send_response.status_code})"
@@ -1455,4 +1449,6 @@ elif (
     ):
 
         st.session_state.clear()
-        st.rerun()()
+        rerun_app()
+
+
