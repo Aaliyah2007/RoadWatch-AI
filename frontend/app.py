@@ -351,7 +351,7 @@ if st.session_state["role"] is None:
         ):
 
             st.session_state["role"] = "citizen"
-            st.experimental_rerun()
+            st.rerun()()
 
     with col2:
 
@@ -368,7 +368,7 @@ if st.session_state["role"] is None:
         ):
 
             st.session_state["role"] = "official"
-            st.experimental_rerun()
+            st.rerun()()
 
 
 # ============================================================
@@ -506,7 +506,7 @@ elif (
                         st.session_state["user_name"] = result["name"]
 
                         st.success("Login successful!")
-                        st.experimental_rerun()
+                        st.rerun()()
 
                     else:
 
@@ -913,7 +913,7 @@ elif (
 
                                 if send_response.status_code in [200, 201]:
                                     st.success("Message sent successfully.")
-                                    st.experimental_rerun()
+                                    st.rerun()()
                                 else:
                                     st.error(
                                         f"Message could not be sent ({send_response.status_code})"
@@ -955,7 +955,7 @@ elif (
     ):
 
         st.session_state.clear()
-        st.experimental_rerun()
+        st.rerun()()
 
 
 # ============================================================
@@ -1030,7 +1030,7 @@ elif (
                             "Official login successful!"
                         )
 
-                        st.experimental_rerun()
+                        st.rerun()()
 
                 elif response.status_code == 401:
 
@@ -1277,7 +1277,7 @@ elif (
                                     "updated successfully!"
                                 )
 
-                                st.experimental_rerun()
+                                st.rerun()()
 
                             else:
 
@@ -1420,7 +1420,7 @@ elif (
 
                                 if send_response.status_code in [200, 201]:
                                     st.success("Reply sent successfully.")
-                                    st.experimental_rerun()
+                                    st.rerun()()
                                 else:
                                     st.error(
                                         f"Reply could not be sent ({send_response.status_code})"
@@ -1455,4 +1455,4 @@ elif (
     ):
 
         st.session_state.clear()
-        st.experimental_rerun()
+        st.rerun()()
